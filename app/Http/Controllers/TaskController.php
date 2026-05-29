@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreTaskRequest;
+use App\Http\Requests\UpdateTaskRequest;
 use App\Models\Project;
 use App\Models\Task;
 use Illuminate\Http\Request;
@@ -62,22 +63,10 @@ class TaskController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Project $project, Task $task)
+    public function update(UpdateTaskRequest $request, Project $project, Task $task)
     {
         $this->authorizeProject($task->project);
-
-        $validated = $request->validate([
-            'title' => 'sometimes|string|max:255',
-            'description' => 'sometimes|string',
-            'is_completed' => 'sometimes|boolean',
-        ]);
-
-        if (isset($validated['is_completed'])) {
-            $validated['completed_at'] = $validated['is_completed'] ? now() : null;
-            unset($validated['is_completed']);
-        }
-
-        $task->update($validated);
+        $task->update($request->validated());
 
         return redirect()->route('projects.tasks.show', [$project, $task])
             ->with('success', 'Task updated successfully!');
