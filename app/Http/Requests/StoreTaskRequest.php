@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\ValidDueDate;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use App\Models\Task;
@@ -33,7 +34,7 @@ class StoreTaskRequest extends FormRequest
                 Rule::exists('projects', 'id')
                     ->where('status', 'active')
             ],
-            'due_date' => ['nullable', 'date', 'after:today']
+            'due_date' => ['nullable', 'date', 'after:today', new ValidDueDate()]
         ];
     }
 }

@@ -32,11 +32,6 @@ class RegisterRequest extends FormRequest
                 'required',
                 'confirmed',
                 Password::defaults()
-                    ->min(12)
-                    ->mixedCase()
-                    ->numbers()
-                    ->symbols()
-                    ->uncompromised()
             ],
             'password_confirmation' => ['required']
         ];
